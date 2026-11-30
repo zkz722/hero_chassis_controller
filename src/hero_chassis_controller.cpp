@@ -146,7 +146,7 @@ void HeroChassisController::starting(const ros::Time& time) {
 
     ROS_INFO("HeroChassisController::starting(): PIDs reset, cmd_vel cleared to zero.");
 }
-
+//控制器停止的时候，主动把四个轮子的力矩清零，防止电机继续转动
 void HeroChassisController::stopping(const ros::Time& time) {
     front_left_joint_.setCommand(0.0);
     front_right_joint_.setCommand(0.0);
