@@ -9,12 +9,13 @@ hero_chassis_controller:
 
   # 四个轮子的 PID 参数 (P, I, D, i_max, i_min)
   # P: 比例，I: 积分，D: 微分。i_clamp 用于防止积分爆炸
-  front_left_pid:  {p: 0.0, i: 0.0, d: 0.0, i_clamp_max: 50.0, i_clamp_min: -50.0}
-  front_right_pid: {p: 0.0, i: 0.0, d: 0.0, i_clamp_max: 50.0, i_clamp_min: -50.0}
-  back_left_pid:   {p: 0.0, i: 0.0, d: 0.0, i_clamp_max: 50.0, i_clamp_min: -50.0}
-  back_right_pid:  {p: 0.0, i: 0.0, d: 0.0, i_clamp_max: 50.0, i_clamp_min: -50.0}
+  front_left_pid:  {p: 0.1, i: 0.01, d: 0.0, i_clamp_max: 50.0, i_clamp_min: -50.0}
+  front_right_pid: {p: 0.1, i: 0.01, d: 0.0, i_clamp_max: 50.0, i_clamp_min: -50.0}
+  back_left_pid:   {p: 0.1, i: 0.01, d: 0.0, i_clamp_max: 50.0, i_clamp_min: -50.0}
+  back_right_pid:  {p: 0.1, i: 0.01, d: 0.0, i_clamp_max: 50.0, i_clamp_min: -50.0}
   max_accel: 0.5 # 最大加速度 (m/s^2)
   max_effort: 3.0 # 单轮力矩硬限幅 (N·m)，安全兜底，建议先小后大
+  max_velocity: 0.5 # 最大线速度 (m/s)
   
 
 # 保留joint_state_controller（用于发布轮子关节状态）

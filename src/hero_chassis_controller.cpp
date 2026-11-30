@@ -117,6 +117,7 @@ bool HeroChassisController::init(hardware_interface::EffortJointInterface* effor
     controller_nh.param<double>("max_accel", max_accel_, 0.5);
     // 读取单轮力矩限幅（安全兜底，单位 N·m）
     controller_nh.param<double>("max_effort", max_effort_, 3.0);
+    controller_nh.param<double>("max_velocity", max_velocity_, 0.5);
 
     return true;
   } catch (const std::exception& e) {
@@ -172,6 +173,12 @@ void HeroChassisController::update(const ros::Time& time, const ros::Duration& p
     // 获取期望指令
     double desired_vx = cmd_vel.linear.x;
     double desired_vy = cmd_vel.linear.y;
+    // 限制最大线速度
+    if (desired_vx > max_velocity_) desired_vx = max_velocity_;
+    else if (desired_vx < -max_velocity_) desired_vx = -max_velocity_;
+    if (desired_vy > max_velocity_) desired_vy = max_velocity_;
+    else if (desired_vy < -max_velocity_) desired_vy = -max_velocity_;
+
     double dt = period.toSec();
     double max_delta = max_accel_ * dt; // 每个周期允许的最大速度变化量
 
@@ -243,10 +250,10 @@ void HeroChassisController::update(const ros::Time& time, const ros::Duration& p
     double effort_bl = back_left_pid_.computeCommand(desired_w_bl - current_w_bl, period);
     double effort_br = back_right_pid_.computeCommand(desired_w_br - current_w_br, period);
 
-    // 每循环 100 次打印一次左前轮的状态，方便调试
+    // 每循环 100 次打印一次右前轮的状态，方便调试
     if (loop_count_ % 100 == 0) {
-        ROS_INFO("[FL Wheel] Target: %.2f, Current: %.2f, Effort: %.2f", 
-                 desired_w_fl, current_w_fl, effort_fl);
+        ROS_INFO("[FR Wheel] Target: %.2f, Current: %.2f, Effort: %.2f", 
+                 desired_w_fr, current_w_fr, effort_fr);
     }
     loop_count_++;
 
